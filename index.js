@@ -32,6 +32,11 @@ program
     
     try {
       const files = await searchSubFolders(name, dir, folders, level, isVerbose);
+      // Nothing to report: emit no output so the CI step posts no (empty) coverage comment.
+      if (files.length === 0) {
+        if (isVerbose) console.log('No coverage files found; producing no report.');
+        return;
+      }
       const report = await transformJSON(files, thresholds);
       process.stdout.write(`# Code Coverage Report
 
